@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>竹艺云境 - 把青神编进云端</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7f0;
+            color: #333;
+            line-height: 1.6;
+            background-image: linear-gradient(to bottom, #e8f5e9, #f5f7f0);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 页头样式 */
+		header .container {
+		    display: flex;
+		    flex-direction: column;
+		    align-items: center;
+		    padding-top: 1.5rem;
+		    padding-bottom: 1.5rem;
+		}
+
+		/* Logo容器样式 */
+		.logo-container {
+		    text-align: center;
+		    margin-bottom: 0.8rem;
+		    width: 100%;
+		}
+
+		/* 主Logo图片样式 - 调整此处以改变大小 */
+		.main-logo {
+		    height: 350px; /* 核心修改：增加Logo高度，可调整（如120px, 150px） */
+		    width: auto; /* 保持图片原始宽高比 */
+		    max-width: 90%; /* 防止在移动端溢出屏幕 */
+		    object-fit: contain; /* 确保图片完整显示，不被裁剪 */
+		}
+
+		/* 标语样式微调，使其与Logo间距合适 */
+		.tagline {
+		    font-size: 1.2rem;
+		    opacity: 0.9;
+		    margin-bottom: 1.8rem; /* 增加与导航栏的间距 */
+		    text-align: center;
+			color: #0b5d1e; /* 改为纯白色 */
+			    /* 文字阴影 */
+		    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+		}
+
+		/* 导航栏样式保持不变，但确保其在Logo和标语下方居中 */
+		nav {
+		    display: flex;
+		    justify-content: center;
+		    flex-wrap: wrap;
+		    gap: 1.5rem;
+		    width: 100%;
+		}
+
+        nav a {
+            color: #0b5d1e;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: rgba(200, 230, 201, 0.2);
+            color: white;
+        }
+
+        /* 卡片和主内容区 */
+        main {
+            padding: 3rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #4caf50;
+        }
+
+        .card h2 {
+            color: #2e7d32;
+            border-bottom: 2px dashed #c8e6c9;
+            padding-bottom: 0.7rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* 产品网格 */
+        .product-grid, .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .product-item, .experience-item {
+            background: #f9fdf9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #dcedc8;
+            transition: transform 0.3s ease;
+        }
+
+        .product-item:hover, .experience-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(76, 175, 80, 0.15);
+        }
+
+        .product-item i, .experience-item i {
+            color: #4caf50;
+            margin-bottom: 1rem;
+        }
+
+        .product-item h3, .experience-item h3 {
+            color: #388e3c;
+            margin-bottom: 0.8rem;
+        }
+
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #a5d6a7;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+        }
+
+        .btn-submit {
+            background: linear-gradient(to right, #4caf50, #2e7d32);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(to right, #388e3c, #1b5e20);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+        }
+
+        /* 结果展示样式 */
+        .result-card {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .result-card.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #f44336;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: #1b5e20;
+            color: #c8e6c9;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            nav {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .product-grid, .experience-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+	<header>
+	    <div class="container">
+	        <!-- Logo 容器，用于居中控制 -->
+	        <div class="logo-container">
+	            <img src="logo.png" alt="竹艺云境" class="main-logo">
+	        </div>
+	        <!-- 标语（保持在Logo下方） -->
+	        <p class="tagline">把青神编进云端，把健康带回城市</p>
+	        <!-- 导航栏 -->
+	        <nav>
+	            <a href="#about">项目简介</a>
+	            <a href="#products">产品服务</a>
+	            <a href="#experiences">竹艺体验</a>
+	            <a href="#booking">立即预约</a>
+	        </nav>
+	    </div>
+	</header>
+
+    <main class="container">
+        <!-- 错误提示区域 -->
+        <div id="error-message" class="error-message" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i> <span id="error-text"></span>
+        </div>
+
+        <section id="about" class="card">
+            <h2><i class="fas fa-seedling"></i> 项目简介</h2>
+            <p>    “竹艺云境”是首个以<strong>万亩竹林为基、非遗竹编为魂、数字技术为翼</strong>的竹林非遗慢生活社区。我们响应城市人对“彻底断网、喘口气”的深切渴望，提供一处可居住的非遗博物馆，让您在竹香与手作中，找回内心的宁静。</p>
+            <p>    <strong>核心亮点</strong>：虚实共生房间DIY、非遗大师竹编课、在地美食一键达、双轨管家服务。</p>
+        </section>
+
+        <section id="products" class="card">
+            <h2><i class="fas fa-gifts"></i> 产品与服务</h2>
+            <div class="product-grid">
+                <div class="product-item">
+                    <i class="fas fa-home fa-2x"></i>
+                    <h3>竹林主题院落</h3>
+                    <p>“听竹”、“禅茶”、“织梦”等多主题院落，融入竹建筑美学，部分房间支持会员线上DIY布置。</p>
+                </div>
+                <div class="product-item">
+                    <i class="fas fa-hands fa-2x"></i>
+                    <h3>竹艺馆体验</h3>
+                    <p>跟随非遗传承人学习竹编技艺，亲手制作一件属于自己的竹艺品（杯垫、灯笼、装饰画等）。</p>
+                </div>
+                <div class="product-item">
+                    <i class="fas fa-mobile-alt fa-2x"></i>
+                    <h3>数字云服务</h3>
+                    <p>小程序实现3D选房、线上设计、外卖订购、材料包购买全流程，便捷与沉浸兼得。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experiences" class="card">
+            <h2><i class="fas fa-basket-weaving"></i> 竹艺体验项目</h2>
+            <p>选择您感兴趣的课程，感受指尖上的非遗。会员享有专属课程与折扣。</p>
+            <div id="experience-list" class="experience-grid">
+                <!-- 体验项目将由JavaScript动态加载 -->
+            </div>
+        </section>
+
+        <section id="booking" class="card">
+            <h2><i class="fas fa-calendar-check"></i> 体验预约</h2>
+            
+            <form id="booking-form">
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> 姓名：</label>
+                    <input type="text" id="name" name="name" required placeholder="请输入您的姓名">
+                </div>
+                <div class="form-group">
+                    <label for="phone"><i class="fas fa-phone"></i> 电话：</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="请输入您的手机号">
+                </div>
+                <div class="form-group">
+                    <label for="experience"><i class="fas fa-star"></i> 选择体验项目：</label>
+                    <select id="experience" name="experience" required>
+                        <option value="">-- 请选择 --</option>
+                        <!-- 选项将由JavaScript动态加载 -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date"><i class="fas fa-calendar-day"></i> 预约日期：</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="notes"><i class="fas fa-edit"></i> 备注：</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="特殊需求或参与人数..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> 提交预约申请</button>
+            </form>
+            <!-- 预约结果显示区域 -->
+            <div id="booking-result" class="result-card">
+                <!-- 结果内容由JavaScript动态填充 -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 丙午马年 竹艺云境项目组 | 青神竹艺，方佳清</p>
+            <p>欢迎下次光临</p>
+        </div>
+    </footer>
+
+    <script>
+        // 竹艺体验项目数据
+        const experienceData = [
+            { id: 1, name: "竹编入门：杯垫制作", price: 128, duration: "1.5小时", desc: "学习基础编法，制作一个属于自己的竹编杯垫。" },
+            { id: 2, name: "创意竹灯：光影艺术", price: 298, duration: "3小时", desc: "制作一盏氛围感十足的创意竹编小夜灯。" },
+            { id: 3, name: "非遗传承：大师工坊（高级）", price: 580, duration: "全天", desc: "由非遗传承人亲自指导，完成一件复杂竹编艺术品。" },
+            { id: 4, name: "亲子时光：竹风铃DIY", price: 198, duration: "2小时", desc: "适合家庭的亲子课程，共同制作一个竹风铃。" }
+        ];
+
+        // 动态加载体验项目
+        function loadExperiences() {
+            const container = document.getElementById('experience-list');
+            const select = document.getElementById('experience');
+
+            container.innerHTML = '';
+            select.innerHTML = '<option value="">-- 请选择 --</option>';
+
+            experienceData.forEach(exp => {
+                // 创建体验项目展示卡片
+                const expElement = document.createElement('div');
+                expElement.className = 'experience-item';
+                expElement.innerHTML = `
+                    <i class="fas fa-leaf fa-2x"></i>
+                    <h3>${exp.name}</h3>
+                    <p><strong>时长：</strong>${exp.duration}</p>
+                    <p><strong>价格：</strong>¥${exp.price} / 人</p>
+                    <p>${exp.desc}</p>
+                `;
+                container.appendChild(expElement);
+
+                // 为下拉框添加选项
+                const option = document.createElement('option');
+                option.value = exp.id;
+                option.textContent = `${exp.name} (¥${exp.price}, ${exp.duration})`;
+                select.appendChild(option);
+            });
+        }
+
+        // 显示错误信息
+        function showError(message) {
+            const errorDiv = document.getElementById('error-message');
+            const errorText = document.getElementById('error-text');
+            errorText.textContent = message;
+            errorDiv.style.display = 'flex';
+            // 3秒后自动隐藏
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // 处理预约表单提交
+        document.getElementById('booking-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // 阻止表单默认提交
+
+            // 获取表单数据
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const experienceId = document.getElementById('experience').value;
+            const date = document.getElementById('date').value;
+            const notes = document.getElementById('notes').value.trim();
+
+            // 表单验证
+            if (!name) {
+                showError('请输入您的姓名！');
+                document.getElementById('name').focus();
+                return;
+            }
+            if (!phone || !/^1[3-9]\d{9}$/.test(phone)) {
+                showError('请输入有效的11位手机号码！');
+                document.getElementById('phone').focus();
+                return;
+            }
+            if (!experienceId) {
+                showError('请选择体验项目！');
+                document.getElementById('experience').focus();
+                return;
+            }
+            if (!date) {
+                showError('请选择预约日期！');
+                document.getElementById('date').focus();
+                return;
+            }
+
+            // 找到选中的体验项目
+            const selectedExp = experienceData.find(exp => exp.id == experienceId);
+            if (!selectedExp) {
+                showError('选择的体验项目无效！');
+                return;
+            }
+
+            // 生成模拟预约编号
+            const bookingNo = 'BK' + new Date().getTime().toString().slice(-8);
+
+            // 显示预约结果
+            const resultDiv = document.getElementById('booking-result');
+            resultDiv.className = 'result-card show';
+            resultDiv.innerHTML = `
+                <h3 style="color: #2e7d32; margin-bottom: 1rem;">
+                    <i class="fas fa-check-circle"></i> 预约申请已提交
+                </h3>
+                <p><strong>感谢您，${name}！</strong></p>
+                <p>我们已收到您对 <strong>“${selectedExp.name}”</strong> 的预约申请。</p>
+                <p><strong>预约编号：</strong> ${bookingNo}</p>
+                <p><strong>预约日期：</strong> ${date}</p>
+                <p><strong>联系电话：</strong> ${phone}</p>
+                ${notes ? `<p><strong>您的备注：</strong>${notes}</p>` : ''}
+                <p style="margin-top: 1rem; font-style: italic; color: #666;">
+                    
+                </p>
+                <button onclick="this.parentElement.className='result-card'" 
+                        style="margin-top: 1rem; padding: 0.5rem 1rem; background: #f5f5f5; border: 1px solid #ccc; border-radius: 4px; cursor: pointer;">
+                    关闭此信息
+                </button>
+            `;
+
+            // 滚动到结果区域
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+
+            // 可选：清空表单
+            // this.reset();
+        });
+
+        // 页面加载完成后执行初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            loadExperiences(); // 加载体验项目
+
+            // 设置预约日期的最小值为明天
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('date').min = tomorrow.toISOString().split('T')[0];
+
+            // 平滑滚动到锚点
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href.startsWith('#')) {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            target.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
